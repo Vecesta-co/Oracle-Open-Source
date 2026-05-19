@@ -1,0 +1,56 @@
+# ╔══════════════════════════════════════════════════════════╗
+# ║         ORACLE-OS — Vecêstá.co Open Intelligence        ║
+# ║         Constructed and Owned by Vecêstá.co             ║
+# ║         https://github.com/vecesta-co/oracle-os         ║
+# ║         License: Apache 2.0                             ║
+# ╚══════════════════════════════════════════════════════════╝
+
+services:
+  oracle-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - ORACLE_DATABASE_URL=postgresql+asyncpg://oracle:oracle@postgres:5432/oracle
+      - ORACLE_REDIS_URL=redis://redis:6379/0
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    volumes:
+      - oracle-data:/home/oracle/.oracle
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  oracle-dashboard:
+    build: ./dashboard
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_DB=oracle
+      - POSTGRES_USER=oracle
+      - POSTGRES_PASSWORD=oracle
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U oracle"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  oracle-data:
+  pg-data:

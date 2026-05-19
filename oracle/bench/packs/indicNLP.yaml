@@ -1,0 +1,24 @@
+id: indic_nlp
+name: IndicNLP Multi-Task
+version: 1.0.0
+description: >
+  A multi-task benchmark for Indic languages.
+  Prioritized by ORACLE-OS to ensure AI evaluation equity for underrepresented language communities.
+author: Vecêstá.co & Community
+tags: ["low-resource", "indic-languages", "nlp", "equity"]
+license: Apache 2.0
+dataset_release_date: "2025-01-20"
+item_count: 6000
+scoring_method: multi_task_aggregate
+languages:
+  - Hindi
+  - Bengali
+  - Tamil
+  - Telugu
+  - Marathi
+  - Kannada
+tasks:
+  - classification
+  - QA
+  - summarization
+note: Constructed and Owned by Vecêstá.co

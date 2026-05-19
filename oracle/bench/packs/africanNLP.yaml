@@ -1,0 +1,25 @@
+id: african_nlp
+name: AfricanNLP Multi-Task
+version: 1.0.0
+description: >
+  A multi-task benchmark for low-resource African languages.
+  Prioritized by ORACLE-OS to ensure AI evaluation equity for underrepresented language communities.
+author: Vecêstá.co & Community
+tags: ["low-resource", "african-languages", "nlp", "equity"]
+license: Apache 2.0
+dataset_release_date: "2025-01-15"
+item_count: 5000
+scoring_method: multi_task_aggregate
+languages:
+  - Swahili
+  - Yoruba
+  - Hausa
+  - Amharic
+  - Zulu
+  - Wolof
+tasks:
+  - NER
+  - sentiment_analysis
+  - QA
+  - translation
+note: Constructed and Owned by Vecêstá.co

@@ -1,0 +1,30 @@
+id: mmlu_pro
+name: MMLU-Pro
+version: 1.0.0
+description: A more robust and challenging version of the MMLU benchmark.
+author: Independent Research
+tags: ["reasoning", "general-knowledge", "challenging"]
+license: MIT
+dataset_release_date: "2024-03-01"
+item_count: 12000
+scoring_method: multiple_choice_accuracy
+categories:
+  - biology
+  - business
+  - chemistry
+  - computer_science
+  - economics
+  - engineering
+  - health
+  - history
+  - law
+  - math
+  - philosophy
+  - physics
+  - psychology
+  - other
+sample_items:
+  - id: item_001
+    prompt: "What is the capital of France? (A) Paris (B) London (C) Berlin (D) Madrid"
+    expected_answer: "A"
+    category: "geography"

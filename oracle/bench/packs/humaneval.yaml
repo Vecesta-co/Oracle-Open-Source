@@ -1,0 +1,11 @@
+id: humaneval
+name: HumanEval
+version: 1.0.0
+description: OpenAI HumanEval coding benchmark.
+author: OpenAI
+tags: ["coding", "python", "reproducibility"]
+license: MIT
+dataset_release_date: "2021-07-01"
+item_count: 164
+scoring_method: code_execution_pass_at_k
+k_values: [1, 5, 10]

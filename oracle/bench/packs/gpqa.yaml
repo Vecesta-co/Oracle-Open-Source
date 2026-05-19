@@ -1,0 +1,15 @@
+id: gpqa
+name: GPQA
+version: 1.0.0
+description: Graduate-Level Google-Proof Q&A Benchmark.
+author: Independent Research
+tags: ["reasoning", "expert-knowledge", "challenging"]
+license: MIT
+dataset_release_date: "2023-11-20"
+item_count: 448
+scoring_method: multiple_choice_accuracy
+categories:
+  - biology
+  - physics
+  - chemistry
+note: High contamination risk for models trained post-2023.

@@ -1,0 +1,72 @@
+[project]
+name = "oracle-os"
+version = "0.1.0"
+description = "ORACLE-OS: Open Reproducible Agent Compliance & Local Evaluation OS. Constructed and Owned by Vecêstá.co."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Vecêstá.co", email = "hello@vecesta.co" }
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+]
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.27.0",
+    "typer[all]>=0.9.0",
+    "rich>=13.7.0",
+    "pydantic[email]>=2.6.0",
+    "pynacl>=1.5.0",
+    "asyncpg>=0.29.0",
+    "redis[asyncio]>=5.0.0",
+    "sqlalchemy[asyncio]>=2.0.0",
+    "httpx>=0.27.0",
+    "structlog>=24.1.0",
+    "networkx>=3.2.0",
+    "python-dotenv>=1.0.0",
+    "anthropic>=0.21.0",
+    "openai>=1.13.0",
+    "google-generativeai>=0.4.0",
+    "reportlab>=4.1.0",
+    "ipfshttpclient>=0.8.0",
+    "python-multipart>=0.0.9",
+]
+
+[project.scripts]
+oracle = "oracle.cli.main:app"
+
+[project.urls]
+Homepage = "https://github.com/vecesta-co/oracle-os"
+Documentation = "https://github.com/vecesta-co/oracle-os/docs"
+Repository = "https://github.com/vecesta-co/oracle-os"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "D"]
+ignore = ["D100", "D104"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
